@@ -1,0 +1,59 @@
+[package]
+name        = "ferrum-core"
+description = "Shared primitives for ferrum: error types, structured logging, and OpenTelemetry telemetry"
+keywords    = ["ferrum", "error", "tracing", "opentelemetry", "logging"]
+categories  = ["development-tools", "api-bindings"]
+exclude     = ["tests/", ".github/"]
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+
+[lib]
+name = "ferrum_core"
+
+[features]
+default = ["logging"]
+logging = [
+    "dep:tracing-subscriber",
+    "dep:serde_json",
+    "dep:chrono",
+]
+otel = [
+    "logging",
+    "dep:opentelemetry",
+    "dep:opentelemetry_sdk",
+    "dep:opentelemetry-otlp",
+    "dep:opentelemetry-stdout",
+    "dep:tracing-opentelemetry",
+    "opentelemetry-otlp/http-proto",
+    "opentelemetry-otlp/reqwest-client",
+    "opentelemetry-otlp/reqwest-rustls",
+]
+
+[dependencies]
+# Always present
+thiserror          = "2"
+anyhow             = "1"
+tracing            = "0.1"
+ferrum-core-macros = { path = "../ferrum-core-macros", version = "1.0.0" }
+
+# Feature: logging (default)
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "std"], optional = true }
+serde_json         = { version = "1", optional = true }
+chrono             = { version = "0.4", features = ["clock"], optional = true }
+
+# Feature: otel
+opentelemetry         = { version = "0.27", optional = true }
+opentelemetry_sdk     = { version = "0.27", features = ["rt-tokio"], optional = true }
+opentelemetry-otlp    = { version = "0.27", default-features = false, optional = true }
+opentelemetry-stdout  = { version = "0.27", optional = true, features = ["trace"] }
+tracing-opentelemetry = { version = "0.28", optional = true }
+
+[dev-dependencies]
+tokio      = { version = "1", features = ["full"] }
+serde_json = "1"
+# otel dev-deps for telemetry_tests.rs
+opentelemetry_sdk     = { version = "0.27" }
+opentelemetry-stdout  = { version = "0.27", features = ["trace"] }

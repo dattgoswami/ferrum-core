@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members  = ["ferrum-core", "ferrum-core-macros"]
+
+[workspace.package]
+version      = "1.0.0"
+edition      = "2021"
+rust-version = "1.75"
+license      = "MIT"
+repository   = "https://github.com/yourhandle/ferrum-core"
+
+[workspace.dependencies]
+proc-macro2 = "1.0"
+quote       = "1.0"
+syn         = { version = "2.0", features = ["full"] }
