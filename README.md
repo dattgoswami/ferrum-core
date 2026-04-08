@@ -11,7 +11,7 @@ cargo add ferrum-core --features otel        # + OTLP span export
 
 ## Why this exists
 
-Every service in the ferrum stack (`axon`, `ferrum-memory`, `ferrum-mcp`, `giraffe-payment-processor`, …) would otherwise define its own `AppError`, its own `tracing_subscriber` setup, and its own OTel initialization. The cost compounds quickly:
+Every service in the ferrum stack (`axon`, `ferrum-memory`, `ferrum-mcp`, `gi-payment-processor`, …) would otherwise define its own `AppError`, its own `tracing_subscriber` setup, and its own OTel initialization. The cost compounds quickly:
 
 - Error types from two crates cannot compose with `?` unless explicit `From` impls are written
 - Every service independently chose different JSON field names (`timestamp` vs `ts`, `target` vs `svc`, etc.) breaking cross-service log correlation
